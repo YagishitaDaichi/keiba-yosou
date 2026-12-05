@@ -187,9 +187,10 @@ function dayScore(){const acc={};let n=0;
 function curPreset(){return Object.keys(PRESETS).find(k=>FAC.every(g=>st.m[g]===(PRESETS[k][g]??1)))||null}
 function curStats(){const p=curPreset();if(p&&p!=="おすすめ"&&D.pstats&&D.pstats[p])return D.pstats[p];return p==="おすすめ"?D.stats:null}
 function statOf(k){const S=curStats()||D.stats;const s=S.find(x=>x[0]===k||(k==="穴の単勝"&&x[0].startsWith("穴の単勝")));return s}
+function isToday(){const n=new Date();return `${n.getFullYear()}${String(n.getMonth()+1).padStart(2,"0")}${String(n.getDate()).padStart(2,"0")}`===D.date}
 function renderScore(){const el=document.getElementById("score");const {n,acc}=dayScore();
   const kinds=[...STYLES[st.style],"穴の単勝"];
-  if(n){el.innerHTML=`<span class="cap">今日の答え合わせ（${n}レース・いまの重み・100円ずつ）</span>`+kinds.filter(k=>acc[k]).map(k=>{const a=acc[k];
+  if(n){el.innerHTML=`<span class="cap">${isToday()?"今日":"この日"}の答え合わせ（${n}レース・いまの重み・100円ずつ）</span>`+kinds.filter(k=>acc[k]).map(k=>{const a=acc[k];
       return `<div><b>${a.hit}/${a.n}</b><span>${esc(k)} 的中・回収${Math.round(a.ret/a.bet*100)}%</span></div>`}).join("")}
   else{el.innerHTML=`<span class="cap">過去3年の成績（レース後にここが今日の答え合わせに変わります）</span>`+kinds.map(k=>{const s=statOf(k);
       return s?`<div><b>${esc(s[1])}</b><span>${esc(k)} 的中・回収${esc(s[2])}</span></div>`:""}).join("")}}
