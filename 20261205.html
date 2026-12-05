@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>競馬AI予想</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +26,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{background:var(--turf);color:#fff;padding-block:22px 20px}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 32px;align-items:end}
+@media(min-width:960px){header .wrap{grid-template-columns:minmax(380px,1fr) minmax(0,auto)}}
 h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .day{margin:6px 0 0;font-size:16px;color:#d8eadf}
 .score{display:flex;flex-wrap:wrap;gap:6px 28px}
